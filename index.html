@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111318">
+  <title>Python Learning Roadmap</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #111318;
+      --surface: #1b1e27;
+      --surface-hover: #252936;
+      --border: #303542;
+      --text: #e5e7eb;
+      --muted: #9299a8;
+      --accent: #63e0be;
+      --accent-bg: #153e36;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    header {
+      margin-bottom: 30px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 5vw, 40px);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .progress-bar {
+      height: 9px;
+      background: var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width .3s ease;
+    }
+
+    .progress-text {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin: 30px 0 14px;
+    }
+
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .stage-header {
+      width: 100%;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .stage-header:hover {
+      background: var(--surface-hover);
+    }
+
+    .stage-info {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .stage-number {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-hover);
+      color: var(--accent);
+      border-radius: 9px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .stage-name {
+      font-weight: 600;
+    }
+
+    .stage-count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .arrow {
+      color: var(--muted);
+      transition: transform .2s;
+    }
+
+    .stage.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .stage-content {
+      display: none;
+      padding: 0 16px 16px;
+    }
+
+    .stage.open .stage-content {
+      display: block;
+    }
+
+    .topic {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .topic:last-child {
+      border-bottom: none;
+    }
+
+    .topic input {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--muted);
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      cursor: pointer;
+    }
+
+    .topic input:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .topic input:checked::after {
+      content: "✓";
+      display: block;
+      color: #111318;
+      text-align: center;
+      line-height: 16px;
+      font-weight: bold;
+    }
+
+    .topic.completed span {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .math-note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .math-note p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .reset-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 28px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .reset-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      .stage-header {
+        padding: 13px;
+      }
+
+      .stage-content {
+        padding: 0 13px 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <span class="tag">LEARNING ROADMAP</span>
+      <h1>Python from Zero</h1>
+      <p class="subtitle">
+        Roadmap belajar programming Python dari nol
+        sampai memahami konsep lanjutan.
+      </p>
+    </header>
+
+    <section class="progress-card">
+      <div class="progress-info">
+        <strong>Learning Progress</strong>
+        <span class="progress-text" id="percentage">0%</span>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+
+      <p class="subtitle" style="margin-top: 12px">
+        <span id="completed">0</span> dari
+        <span id="total">0</span> materi selesai
+      </p>
+    </section>
+
+    <h2 class="section-title">Python Roadmap</h2>
+
+    <div id="roadmap"></div>
+
+    <h2 class="section-title">Matematika Pendamping</h2>
+    <p class="subtitle" style="margin-bottom: 14px">
+      Pelajari matematika dasar secara bertahap
+      sambil belajar programming.
+    </p>
+
+    <div id="math-roadmap"></div>
+
+    <button class="reset-btn" id="reset">
+      Reset Semua Progress
+    </button>
+
+    <footer>
+      Learn the fundamentals. Build your logic.
+      <br>
+      Consistency is the key.
+    </footer>
+
+  </main>
+
+  <script>
+    const stages = [
+      {
+        title: "Dasar Berpikir Komputasional",
+        topics: [
+          "Apa itu komputer?",
+          "Apa itu programming?",
+          "Apa itu bahasa pemrograman?",
+          "Apa itu algoritma?",
+          "Apa itu pseudocode?",
+          "Apa itu flowchart?",
+          "Compiler dan interpreter",
+          "Apa itu debugging?"
+        ]
+      },
+      {
+        title: "Pengenalan Python",
+        topics: [
+          "Apa itu Python?",
+          "Instalasi Python",
+          "Menjalankan Python",
+          "Python interpreter",
+          "File .py",
+          "print()",
+          "Komentar",
+          "Struktur program sederhana"
+        ]
+      },
+      {
+        title: "Variabel dan Tipe Data",
+        topics: [
+          "Variabel",
+          "Assignment",
+          "int",
+          "float",
+          "str",
+          "bool",
+          "type()",
+          "Konversi tipe data",
+          "Naming convention"
+        ]
+      },
+      {
+        title: "String",
+        topics: [
+          "Membuat string",
+          "Indexing",
+          "Slicing",
+          "String concatenation",
+          "String methods",
+          "f-string",
+          "Escape characters"
+        ]
+      },
+      {
+        title: "Operator",
+        topics: [
+          "Operator aritmatika",
+          "Operator assignment",
+          "Operator perbandingan",
+          "Operator logika",
+          "Membership operator",
+          "Identity operator",
+          "Bitwise operator (belakangan)"
+        ]
+      },
+      {
+        title: "Input dan Kontrol Alur",
+        topics: [
+          "input()",
+          "Konversi input",
+          "if",
+          "elif",
+          "else",
+          "Nested if",
+          "Conditional expression"
+        ]
+      },
+      {
+        title: "Perulangan",
+        topics: [
+          "for",
+          "while",
+          "range()",
+          "break",
+          "continue",
+          "pass",
+          "Nested loop"
+        ]
+      },
+      {
+        title: "Struktur Data",
+        topics: [
+          "List",
+          "Tuple",
+          "Set",
+          "Dictionary",
+          "Indexing",
+          "Slicing",
+          "Nested data structures"
+        ]
+      },
+      {
+        title: "Function",
+        topics: [
+          "Membuat function (def)",
+          "Parameter",
+          "Argument",
+          "Return value",
+          "Default parameter",
+          "Keyword argument",
+          "*args dan **kwargs",
+          "Scope variabel",
+          "Lambda",
+          "Recursion"
+        ]
+      },
+      {
+        title: "Error Handling",
+        topics: [
+          "Syntax error",
+          "Runtime error",
+          "Exception",
+          "try",
+          "except",
+          "else",
+          "finally",
+          "raise"
+        ]
+      },
+      {
+        title: "File I/O",
+        topics: [
+          "Membuka file",
+          "Membaca file",
+          "Menulis file",
+          "Append",
+          "with open()",
+          "File TXT",
+          "File CSV",
+          "File JSON"
+        ]
+      },
+      {
+        title: "Object-Oriented Programming",
+        topics: [
+          "Class",
+          "Object",
+          "Attribute",
+          "Method",
+          "Constructor (__init__)",
+          "Inheritance",
+          "Encapsulation",
+          "Polymorphism"
+        ]
+      },
+      {
+        title: "Python Intermediate & Advanced",
+        topics: [
+          "Module dan package",
+          "pip",
+          "Virtual environment",
+          "List comprehension",
+          "Dictionary comprehension",
+          "Iterator dan iterable",
+          "Generator",
+          "Decorator",
+          "Context manager",
+          "Type hints"
+        ]
+      },
+      {
+        title: "Data Structures & Algorithms",
+        topics: [
+          "Searching",
+          "Sorting",
+          "Stack",
+          "Queue",
+          "Linked list",
+          "Tree",
+          "Hash table",
+          "Big O notation"
+        ]
+      }
+    ];
+
+    const mathTopics = [
+      "Aritmatika dasar",
+      "Urutan operasi matematika",
+      "Pecahan dan desimal",
+      "Persentase",
+      "Perbandingan",
+      "Modulo dan sisa pembagian",
+      "Bilangan negatif",
+      "Bilangan biner"
+    ];
+
+    const storageKey = "python-roadmap-progress";
+
+    let saved = {};
+
+    try {
+      saved = JSON.parse(
+        localStorage.getItem(storageKey) || "{}"
+      );
+
+      if (
+        !saved ||
+        typeof saved !== "object" ||
+        Array.isArray(saved)
+      ) {
+        saved = {};
+      }
+    } catch {
+      saved = {};
+    }
+
+    const roadmap = document.getElementById("roadmap");
+    const mathRoadmap = document.getElementById("math-roadmap");
+
+    function saveProgress() {
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify(saved)
+      );
+    }
+
+    function createStage(title, topics, prefix, index) {
+      const card = document.createElement("section");
+      card.className = "stage";
+
+      const header = document.createElement("button");
+      header.className = "stage-header";
+      header.type = "button";
+      header.setAttribute("aria-expanded", "false");
+
+      const content = document.createElement("div");
+      content.className = "stage-content";
+
+      const number = String(index + 1).padStart(2, "0");
+
+      header.innerHTML = `
+        <div class="stage-info">
+          <div class="stage-number">${number}</div>
+          <div>
+            <div class="stage-name"></div>
+            <div class="stage-count"></div>
+          </div>
+        </div>
+        <span class="arrow">⌄</span>
+      `;
+
+      header.querySelector(".stage-name").textContent = title;
+
+      topics.forEach((topic, topicIndex) => {
+        const key = `${prefix}-${index}-${topicIndex}`;
+
+        const label = document.createElement("label");
+        label.className = "topic";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = !!saved[key];
+
+        const text = document.createElement("span");
+        text.textContent = topic;
+
+        if (checkbox.checked) {
+          label.classList.add("completed");
+        }
+
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) {
+            saved[key] = true;
+          } else {
+            delete saved[key];
+          }
+
+          label.classList.toggle(
+            "completed",
+            checkbox.checked
+          );
+
+          saveProgress();
+          updateProgress();
+          updateCount(card, topics, prefix, index);
+        });
+
+        label.append(checkbox, text);
+        content.appendChild(label);
+      });
+
+      header.addEventListener("click", () => {
+        const isOpen = card.classList.toggle("open");
+        header.setAttribute("aria-expanded", isOpen);
+      });
+
+      card.append(header, content);
+
+      updateCount(card, topics, prefix, index);
+
+      return card;
+    }
+
+    function updateCount(card, topics, prefix, index) {
+      const completed = topics.filter(
+        (_, topicIndex) =>
+          saved[`${prefix}-${index}-${topicIndex}`]
+      ).length;
+
+      card.querySelector(".stage-count").textContent =
+        `${completed}/${topics.length} materi selesai`;
+    }
+
+    function updateProgress() {
+      const total = stages.reduce(
+        (sum, stage) => sum + stage.topics.length,
+        0
+      ) + mathTopics.length;
+
+      const completed = Object.values(saved).filter(
+        value => value === true
+      ).length;
+
+      const percentage = Math.round(
+        completed / total * 100
+      );
+
+      document.getElementById("total").textContent = total;
+      document.getElementById("completed").textContent = completed;
+      document.getElementById("percentage").textContent =
+        `${percentage}%`;
+
+      document.getElementById("progress").style.width =
+        `${percentage}%`;
+    }
+
+    function renderRoadmap() {
+      stages.forEach((stage, index) => {
+        roadmap.appendChild(
+          createStage(stage.title, stage.topics, "python", index)
+        );
+      });
+
+      mathRoadmap.appendChild(
+        createStage(
+          "Matematika Dasar",
+          mathTopics,
+          "math",
+          0
+        )
+      );
+
+      updateProgress();
+    }
+
+    document.getElementById("reset").addEventListener(
+      "click",
+      () => {
+        const confirmed = confirm(
+          "Yakin ingin menghapus seluruh progress belajar?"
+        );
+
+        if (confirmed) {
+          saved = {};
+          localStorage.removeItem(storageKey);
+
+          roadmap.innerHTML = "";
+          mathRoadmap.innerHTML = "";
+
+          renderRoadmap();
+        }
+      }
+    );
+
+    renderRoadmap();
+  </script>
+</body>
+</html>
+
